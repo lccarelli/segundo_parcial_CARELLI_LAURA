@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controlador.ControladorVentas"
+            prefWidth="760.0" prefHeight="420.0"
+            stylesheets="@vista.css">
+
+    <!-- Título -->
+    <top>
+        <Label text="Sistema de Ventas"
+               BorderPane.alignment="CENTER"
+               styleClass="title-label"/>
+    </top>
+
+    <!-- Contenido principal -->
+    <center>
+        <VBox spacing="12" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- Tres columnas: productos / cantidad / carrito -->
+            <HBox spacing="12" alignment="TOP_CENTER">
+
+                <!-- Columna izquierda: productos -->
+                <VBox spacing="6" VBox.vgrow="ALWAYS">
+                    <Label text="Productos" styleClass="section-label"/>
+
+                    <TableView fx:id="tablaProductos"
+                               prefHeight="260" prefWidth="360">
+                        <columns>
+                            <TableColumn fx:id="colProdNombre"
+                                         text="Nombre" prefWidth="170"/>
+                            <TableColumn fx:id="colProdPrecio"
+                                         text="Precio" prefWidth="100"/>
+                            <TableColumn fx:id="colProdStock"
+                                         text="Stock" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                    <Button text="Cargar productos"
+                            onAction="#onCargarProductos"
+                            styleClass="primary-button"/>
+                </VBox>
+
+                <!-- Columna central: cantidad y botón agregar -->
+                <VBox spacing="6" alignment="CENTER">
+                    <Label text="Cant:"/>
+                    <Spinner fx:id="spCantidad"
+                             prefWidth="80"/>
+                    <Button text="Agregar"
+                            onAction="#onAgregarAlCarrito"
+                            styleClass="primary-button"/>
+                </VBox>
+
+                <!-- Columna derecha: carrito -->
+                <VBox spacing="6" VBox.vgrow="ALWAYS">
+                    <Label text="Carrito" styleClass="section-label"/>
+
+                    <ListView fx:id="listaCarritoView"
+                              prefHeight="260" prefWidth="260"/>
+                </VBox>
+            </HBox>
+
+            <!-- Línea inferior: mensaje, total y botones -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="lblMensaje"
+                       text=""
+                       styleClass="status-label"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Total: $" styleClass="total-label"/>
+                <Label fx:id="lblTotal"
+                       text="0.00"
+                       styleClass="total-label"/>
+
+                <Button text="Ver ultimo ticket"
+                        onAction="#onVerTicket"
+                        styleClass="confirm-button"/>
+
+                <Button text="Confirmar compra"
+                        onAction="#onConfirmarCompra"
+                        styleClass="confirm-button"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

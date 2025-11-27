@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controlador.ControladorTicket"
+            prefWidth="500.0" prefHeight="350.0">
+
+    <top>
+        <Label text="Previsualización del ticket"
+               BorderPane.alignment="CENTER"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <TextArea fx:id="txtTicket"
+                      editable="false"
+                      wrapText="false"
+                      prefWidth="480" prefHeight="260"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Button text="Cancelar"
+                    onAction="#onCancelar"/>
+
+            <Button text="Confirmar"
+                    onAction="#onConfirmar"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
